@@ -150,7 +150,7 @@ function closePop(){if(!pop.classList.contains('show'))return;clearTimeout(pt);p
 function celebrate(a,where){
  clearTimeout(pt);clearTimeout(po);const t=words(a),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  pop.className='';void pop.offsetWidth;
- pop.innerHTML=`${[...Array(12)].map((_,i)=>`<i class="coin" style="left:${(i*83+20)%340}px;animation-duration:${1.3+(i%5)*.25}s;animation-delay:${(i%6)*.09}s"></i>`).join('')}<img src="img/coin.webp" alt=""><div class="t">Uang masuk!</div><div class="n" aria-hidden="true">${rp(still?a:0)}</div><div class="w">${t}</div><div class="src">${where}</div>`;
+ pop.innerHTML=`${[...Array(12)].map((_,i)=>`<i class="coin" style="left:${i%2?84+i%3*4:2+i%3*4}%;animation-duration:${1.3+(i%5)*.25}s;animation-delay:${(i%6)*.09}s"></i>`).join('')}<img src="img/coin.webp" alt=""><div class="t">Uang masuk!</div><div class="n" aria-hidden="true">${rp(still?a:0)}</div><div class="w">${t}</div><div class="src">${where}</div>`;
  pop.className='show';
  const n=pop.querySelector('.n'),t0=performance.now();
  if(!still)requestAnimationFrame(function step(now){const k=Math.min(1,Math.max(0,(now-t0)/700));n.textContent=rp(Math.round(a*(1-Math.pow(1-k,3))/500)*500);if(k<1)requestAnimationFrame(step);else n.textContent=rp(a)});
