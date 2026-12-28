@@ -43,9 +43,9 @@ const star=(x,y,s)=>`<svg class="spark" style="left:${x}px;top:${y}px" width="${
 /* data contoh */
 const mk=(id,who,ago,from,to,qris,sale,out,diff,gap)=>({id,who,ago,from,to,start:200000,pays:qris.map((a,i)=>({a,t:`${String(+from.slice(0,2)+i).padStart(2,'0')}.${12+i*7}`})).reverse(),
  cash:[{type:'in',a:sale,t:from.slice(0,3)+'40'},{type:'out',a:out,t:to.slice(0,3)+'05'}],counted:200000+sale-out+diff,gaps:gap?['08.05–08.20']:[],fix:[],sent:true});
-const S={plan:'trial',bill:'bulan',lock:'',pkBack:'',onb:false,face:'a5',mode:'team',scr:'splash',ob:0,hp:'0812 0000 0000',otp:'',biz:'Warung Bu Rina',owner:false,amount:0,sound:true,done:{},sv:{i:0,a:{},note:''},svBack:'utama',step:0,tested:false,who:null,pin:'',pinOk:false,digits:'',ctype:'in',modal:null,sel:null,days:7,fw:null,
- app:'GoPay Merchant',listen:true,offline:false,mute:false,unread:false,fresh:0,nid:100,noShift:[],staff:['Sari','Budi','Dewi'],
- active:{id:50,who:'Sari',ago:0,from:'13.00',start:200000,pays:[{a:25000,t:'14.38'},{a:48000,t:'14.12'},{a:32000,t:'13.45'},{a:125000,t:'13.10'}],cash:[],gaps:[],fix:[]},
+const S={plan:'trial',bill:'bulan',pkBack:'',onb:false,face:'a5',mode:'team',scr:'splash',ob:0,hp:'0812 0000 0000',otp:'',biz:'Warung Bu Rina',owner:false,amount:0,sound:true,done:{},sv:{i:0,a:{},note:''},svBack:'utama',step:0,tested:false,who:null,pin:'',pinOk:false,digits:'',ctype:'in',modal:null,sel:null,days:7,fw:null,
+ apps:['GoPay Merchant','DANA Bisnis'],listen:true,offline:false,mute:false,unread:false,fresh:0,nid:100,noShift:[],staff:['Sari','Budi','Dewi'],
+ active:{id:50,who:'Sari',ago:0,from:'13.00',start:200000,pays:[{a:25000,t:'14.38',src:'GoPay Merchant'},{a:48000,t:'14.12',src:'DANA Bisnis'},{a:32000,t:'13.45',src:'GoPay Merchant'},{a:125000,t:'13.10',src:'DANA Bisnis'}],cash:[],gaps:[],fix:[]},
  closed:[mk(1,'Budi',0,'07.00','13.00',[48000,25000,132000,25000],220000,40000,-15000,1),mk(2,'Sari',1,'13.00','19.00',[48000,215000,32000,35000],315000,50000,0),
  mk(3,'Dewi',1,'07.00','13.00',[88000,25000,132000],190000,25000,5000),mk(4,'Budi',2,'13.00','19.00',[148000,95000,72000],260000,30000,0),
  mk(5,'Sari',3,'07.00','13.00',[48000,225000,132000],340000,60000,0),mk(6,'Dewi',4,'07.00','13.00',[58000,125000],180000,20000,-2000),
@@ -57,10 +57,10 @@ const calc=s=>{const sale=sum(s.cash.filter(c=>c.type=='in')),out=sum(s.cash.fil
 const date=ago=>{const d=new Date();d.setDate(d.getDate()-ago);return d};
 const dlabel=ago=>ago==0?'Hari ini':ago==1?'Kemarin':date(ago).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
 const find=id=>S.closed.find(s=>s.id==id)||(S.active&&S.active.id==id?S.active:null);
-const free=()=>S.plan=='gratis';
-const home=()=>free()||S.active?'utama':'mulai';
-const TOKO=39000,TOKO_TH=390000,PROMO=29000,CABANG=35000;
-const LOCK={tutup:'Tutup shift',tunai:'Catatan tunai',mulai:'Shift kasir',pin:'Laporan pemilik',pemilik:'Laporan pemilik',riwayat:'Riwayat 30 hari',detail:'Laporan pemilik',hasil:'Tutup shift'};
+const ended=()=>S.plan=='habis';
+const home=()=>ended()?'paket':S.active?'utama':'mulai';
+const TOKO=39000,TOKO_TH=390000,HARI=14;
+const LOCK=['utama','mulai','tutup','tunai','pin','pemilik','riwayat','detail','hasil'];
 const solo=()=>S.mode=='solo',nm=s=>solo()?'Saya':s.who;
 
 /* potongan UI */
@@ -86,20 +86,20 @@ const SV=[['biz','Usaha kamu apa?',['Warung makan','Kedai minuman','Toko kelonto
  ['jaga','Sehari-hari siapa yang jaga?',['Saya sendiri','Saya dan karyawan','Karyawan saja']],
  ['ragu','Seberapa sering kamu ragu pembayaran QRIS sudah masuk?',['Hampir tiap hari','Beberapa kali seminggu','Jarang','Tidak pernah']],
  ['fitur','Fitur mana yang paling kamu butuhkan?',['Suara uang masuk','Tutup shift dan selisih','Catatan uang tunai','Laporan untuk pemilik']],
- ['bayar','Kalau berbayar, yang masuk akal per bulan?',['Hanya mau yang gratis','Sampai Rp20.000','Rp20.000 sampai Rp50.000','Di atas Rp50.000']]];
+ ['bayar','Kalau berbayar, yang masuk akal per bulan?',['Tidak akan bayar','Sampai Rp20.000','Rp20.000 sampai Rp50.000','Di atas Rp50.000']]];
 const svText=()=>'Jawaban survei Cekin\n'+SV.map(([k,q])=>`- ${q} ${S.sv.a[k]||'-'}`).join('\n')+`\n- Sudah lihat harga di app: ${S.done.paket?'ya':'belum'}`+(S.sv.note?`\n- Catatan: ${S.sv.note}`:'');
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const invite=()=>S.done.survei?'':`<button class="invite" data-a="survey">${img('happy',64)}<span><b>Bantu Cekin 1 menit</b><small>5 pertanyaan singkat soal usaha kamu</small></span></button>`;
 const STEPS=[['excited','Akses notifikasi','Izinkan akses notifikasi supaya HP bisa menyebut uang yang masuk.','Izinkan'],['sleepy','Baterai','Biarkan aplikasi tetap aktif supaya suara tidak berhenti.','Izinkan'],['curious','Aplikasi merchant','Pilih aplikasi yang memberi tahu kalau QRIS kamu dibayar.','Pakai aplikasi ini'],['happy','Tes suara','Dengarkan contoh suara. Besarkan volume kalau kurang jelas.','Tes suara']];
 const APPS=['GoPay Merchant','DANA Bisnis','ShopeePay Partner'];
-const appOpts=()=>APPS.map(a=>`<button class="opt ${S.app==a?'on':''}" data-app="${a}" aria-pressed="${S.app==a}">${a}${S.app==a?ic('check'):''}</button>`).join('');
+const appOpts=()=>APPS.map(a=>`<button class="opt ${S.apps.includes(a)?'on':''}" data-app="${a}" aria-pressed="${S.apps.includes(a)}">${a}${S.apps.includes(a)?ic('check'):''}</button>`).join('');
 
 const MOCK={notif:()=>`<div class="mock"><span class="appi">G</span><div><b>GoPay Merchant</b><small>Pembayaran Rp25.000 diterima</small></div><span class="muted">baru saja</span></div><div class="mock say">${ic('sound')}<b>"dua puluh lima ribu rupiah"</b></div>`,
  bat:()=>`<div class="mock">${ic('battery')}<div><b>Cekin tetap aktif</b><small>Termasuk saat layar mati</small></div><span class="switch"></span></div>`,
  wave:()=>`<div class="mock wave ${S.tested?'on':''}" aria-hidden="true">${[14,26,40,22,48,30,54,34,46,20,38,26,14].map((h,i)=>`<i style="height:${h}px;--i:${i}"></i>`).join('')}</div>`};
 const feat=(i,t)=>`<li>${ic(i)}<span>${t}</span></li>`;
-const plusTile=()=>`<button class="upsell" data-go="paket">${img('count',104)}<span><b>Tutup shift tanpa ribut</b><small>Hitung laci, laporan pemilik, riwayat 30 hari. Mulai ${rp(TOKO)}/bulan.</small><em>Lihat paket ${ic('next',18)}</em></span></button>`;
-const planLine=()=>free()?'Gratis':S.plan=='toko'?'Toko':'Toko (coba)';
+const TRIAL=()=>`<li><i>${ic('check')}</i><span><b>Hari ini</b>Semua fitur terbuka, termasuk suara.</span></li><li><i>${ic('cal')}</i><span><b>Hari ke-14</b>Masa coba selesai. Lanjut ${rp(TOKO)}/bulan kalau cocok.</span></li><li><i>${ic('lock')}</i><span><b>Kalau tidak lanjut</b>Suara dan laporan berhenti. Tidak ada tagihan otomatis.</span></li>`;
+const planLine=()=>ended()?'Masa coba habis':S.plan=='toko'?'Langganan aktif':'Masa coba, sisa '+HARI+' hari';
 const V={
 splash:()=>`<div class="splash" data-a="skipSplash"><div class="rings">${[0,1,2,3].map(i=>`<i style="--i:${i}"></i>`).join('')}</div><div class="mark">${LOGO}</div><div class="slogan" aria-label="Heard it? It's in."><span class="s1">Heard it?</span><span class="s2">It's in.</span></div><img class="peek" src="img/happy.webp" alt=""></div>`,
 sambutan:()=>{const [a,h,p]=SLIDES[S.ob];return `<div class="ob"><div class="head">${LOGO}<button class="linkbtn" data-a="quick">Langsung coba</button></div><div class="stage ${S.ob==0?'plain':''}">${img(a,300,'float')}</div><h1>${h}</h1><p>${p}</p><div class="pager" aria-label="Halaman ${S.ob+1} dari 3">${[0,1,2].map(i=>`<i class="${i==S.ob?'on':''}"></i>`).join('')}</div>${btn(S.ob<2?'Lanjut':'Mulai','nextSlide','','next')}</div>`},
@@ -113,33 +113,29 @@ mulai:()=>solo()?bar('Buka kasir','',`<button class="round" data-go="pemilik" ar
  :`<div class="body">${amountBox('Uang awal di laci')}<div class="quick">${[100000,200000,300000].map(v=>`<button data-q="${v}" class="${+S.digits==v?'on':''}">${rp(v)}</button>`).join('')}</div>${pad(true)}</div><div class="foot">${btn('Mulai shift','start','lime','next',!S.digits)}</div>`),
 utama:()=>{const s=S.active;if(!s){S.scr='mulai';return V.mulai()}const last=s.pays[0],ring=S.fresh&&Date.now()-S.fresh<2000;
  const st=!S.listen?['warn','Berhenti',1]:S.mute?['warn','Volume nol',1]:S.unread?['warn','Cek pesan',1]:['live','Siap menerima',0];
- return `<div style="display:flex;align-items:center;gap:12px;padding:6px 18px 10px">${av(free()?'Saya':nm(s))}<div style="flex:1"><div class="muted">${free()?esc(S.biz):(solo()?'Kasir buka':'Shift')+' sejak '+s.from}</div><div style="font-size:20px;font-weight:600">${solo()||free()?'Halo!':'Halo, '+esc(s.who)}</div></div><button class="round" data-go="${solo()||free()?'pengaturan':'pin'}" aria-label="${solo()||free()?'Pengaturan':'Menu pemilik'}">${ic(solo()||free()?'gear':'user')}</button></div><div class="body">
+ return `<div style="display:flex;align-items:center;gap:12px;padding:6px 18px 10px">${av(nm(s))}<div style="flex:1"><div class="muted">${(solo()?'Kasir buka':'Shift')+' sejak '+s.from}</div><div style="font-size:20px;font-weight:600">${solo()?'Halo!':'Halo, '+esc(s.who)}</div></div><button class="round" data-go="${solo()?'pengaturan':'pin'}" aria-label="${solo()?'Pengaturan':'Menu pemilik'}">${ic(solo()?'gear':'user')}</button></div><div class="body">
  <div class="folder ${ring?'ring':''}"><div class="notch"><div class="pill ${st[2]?'bad':''}" role="status"><i>${st[0]=='live'?'<span class="eq"><u></u><u></u><u></u></span>':ic(st[0])}</i>${st[1]}</div></div>${star(178,18,24)}${star(232,112,11)}
- <div class="money"><div class="l" aria-live="polite"><div class="lab">${ring?'Uang masuk!':'Uang masuk terakhir'}</div><div class="amt">${rp(last?last.a:0)}</div><div class="meta"><span>${S.app}</span><span>${last?last.t:'–'}</span></div></div><button class="repeat" data-a="repeat" ${last?'':'disabled'}>${ic('sound')}Ulangi</button></div></div>
+ <div class="money"><div class="l" aria-live="polite"><div class="lab">${ring?'Uang masuk!':'Uang masuk terakhir'}</div><div class="amt">${rp(last?last.a:0)}</div><div class="meta"><span>${last&&last.src||S.apps[0]}</span><span>${last?last.t:'–'}</span></div></div><button class="repeat" data-a="repeat" ${last?'':'disabled'}>${ic('sound')}Ulangi</button></div></div>
  ${S.mute?alertBox('warn','Volume HP nol. Besarkan supaya uang masuk terdengar.'):''}${S.unread?alertBox('warn','Ada pesan pembayaran yang tidak terbaca. Cek aplikasi merchant.'):''}${S.offline?alertBox('cloud','Belum terkirim. Laporan dikirim otomatis saat ada internet.'):''}
- ${free()?plusTile():`<div class="acts"><button class="act" data-cash="in">${ic('in')}Terima<br>tunai</button><button class="act" data-cash="out">${ic('out')}Uang<br>keluar</button><button class="act" data-go="${solo()?'pemilik':'pin'}">${ic(solo()?'chart':'lock')}${solo()?'Riwayat':'Pemilik'}</button><button class="act lime" data-go="tutup">${ic('check')}Tutup<br>${solo()?'kasir':'shift'}</button></div>`}
- <div class="sheet"><div class="h3"><div>${free()?"Total hari ini":"Pembayaran masuk"}<small class="cnt">${s.pays.length} pembayaran</small></div><b class="tot">${rp(sum(s.pays))}</b></div><div class="list">${s.pays.length?s.pays.map((p,i)=>tx('qr','QRIS',p.t,rp(p.a),ring&&!i)).join(''):`<div class="empty">${img('sit',130,'float')}<p class="muted">Belum ada pembayaran ${solo()||free()?'hari':'di shift'} ini. Tekan "Uang masuk" di Coba fitur.</p></div>`}</div></div></div>`},
+ <div class="acts"><button class="act" data-cash="in">${ic('in')}Terima<br>tunai</button><button class="act" data-cash="out">${ic('out')}Uang<br>keluar</button><button class="act" data-go="${solo()?'pemilik':'pin'}">${ic(solo()?'chart':'lock')}${solo()?'Riwayat':'Pemilik'}</button><button class="act lime" data-go="tutup">${ic('check')}Tutup<br>${solo()?'kasir':'shift'}</button></div>
+ <div class="sheet"><div class="h3"><div>Pembayaran masuk<small class="cnt">${s.pays.length} pembayaran</small></div><b class="tot">${rp(sum(s.pays))}</b></div><div class="list">${s.pays.length?s.pays.map((p,i)=>tx('qr',p.src||'QRIS',p.t,rp(p.a),ring&&!i)).join(''):`<div class="empty">${img('sit',130,'float')}<p class="muted">Belum ada pembayaran ${solo()?'hari':'di shift'} ini. Tekan "Uang masuk" di Coba fitur.</p></div>`}</div></div></div>`},
 tunai:()=>bar('Uang tunai','utama')+`<div class="body"><div class="seg">${[['in','Terima tunai'],['out','Uang keluar']].map(([k,t])=>`<button data-ct="${k}" class="${S.ctype==k?'on':''}" aria-pressed="${S.ctype==k}">${t}</button>`).join('')}</div>${amountBox(S.ctype=='in'?'Terima tunai':'Uang keluar')}${pad(true)}</div><div class="foot">${btn('Simpan','saveCash','lime','check',!+S.digits)}</div>`,
 tutup:()=>bar(solo()?'Tutup kasir':'Tutup shift','utama')+`<div class="body">${speech('count','Hitung uang di laci, lalu ketik jumlahnya.')}${amountBox('Uang di laci')}${pad(true)}</div><div class="foot">${btn('Kirim hitungan','ask','','next',!S.digits)}</div>`,
 hasil:()=>{const s=find(S.sel);return bar(solo()?'Hasil hari ini':'Shift '+s.who,'')+`<div class="body">${img(calc(s).diff?'check':'jump',180,'float')}${verdict(calc(s).diff)}${receipt(s)}${s.gaps.map(g=>alertBox('warn',`Aplikasi tidak mendengarkan ${g}. Cek aplikasi merchant.`)).join('')}${solo()?'':s.sent?'<p class="muted" style="text-align:center">Laporan terkirim ke pemilik.</p>':alertBox('cloud','Belum terkirim. Laporan dikirim otomatis saat ada internet.')}${fixes(s)}${btn('Koreksi hitungan','fixOpen','white')}${invite()}</div><div class="foot">${btn('Selesai','finish')}</div>`},
 pin:()=>bar('PIN pemilik',home())+`<div class="body">${img('curious',160)}<p style="text-align:center;font-size:14px">Hanya pemilik yang boleh buka. PIN contoh 9999.</p>${dots()}${S.wrong?alertBox('warn','PIN salah. Coba lagi.'):''}${pad(false)}</div>`,
 pemilik:()=>{const l=[...(S.active?[S.active]:[]),...S.closed.filter(s=>s.ago==0)],q=l.reduce((t,s)=>t+calc(s).qris,0)+sum(S.noShift),d=l.reduce((t,s)=>t+(calc(s).diff||0),0),n=l.reduce((t,s)=>t+s.pays.length,0)+S.noShift.length;
  return bar('Hari ini',home())+`<div class="body"><div class="tiles"><div class="tile"><span class="t">${ic('qr')}QRIS masuk</span><div class="n">${rp(q)}</div><p>${n} pembayaran dari ${l.length} ${solo()?'sesi':'shift'}</p></div><div class="tile ${d<0?'red':d>0?'amber':'dark'}"><span class="t">${ic(d?'warn':'check')}Selisih</span><div class="n">${rp(d)}</div><p>${d?(d<0?'Kurang.':'Lebih.')+' Cek catatan tunai.':'Uang cocok.'} Hanya yang sudah ditutup.</p></div></div>
- <div class="sheet"><div class="h3">7 hari terakhir<span>${rp(S.closed.concat(S.active||[]).reduce((t,s)=>t+calc(s).qris,0))}</span></div>${chart(S.closed.concat(S.active||[]))}</div>${S.plan=='trial'?`<button class="strip" data-go="paket">${ic('crown')}<span><b>Masa coba Toko</b><small>Sisa 14 hari, lalu kamu yang pilih</small></span>${ic('next')}</button>`:''}<div class="h3">${solo()?'Catatan':'Shift'} hari ini</div>${l.map(shiftCard).join('')||'<div class="sheet">Belum ada shift hari ini.</div>'}${S.noShift.length?`<div class="sheet"><div class="h3">Tanpa shift</div>${S.noShift.map(p=>tx('qr','QRIS',p.t,rp(p.a))).join('')}</div>`:''}</div>${dock()}`},
+ <div class="sheet"><div class="h3">7 hari terakhir<span>${rp(S.closed.concat(S.active||[]).reduce((t,s)=>t+calc(s).qris,0))}</span></div>${chart(S.closed.concat(S.active||[]))}</div>${S.plan=='trial'?`<button class="strip" data-go="paket">${ic('crown')}<span><b>Masa coba, sisa ${HARI} hari</b><small>Setelah itu ${rp(TOKO)}/bulan</small></span>${ic('next')}</button>`:''}<div class="h3">${solo()?'Catatan':'Shift'} hari ini</div>${l.map(shiftCard).join('')||'<div class="sheet">Belum ada shift hari ini.</div>'}${S.noShift.length?`<div class="sheet"><div class="h3">Tanpa shift</div>${S.noShift.map(p=>tx('qr','QRIS',p.t,rp(p.a))).join('')}</div>`:''}</div>${dock()}`},
 riwayat:()=>{const l=S.closed.filter(s=>s.ago<S.days&&(solo()||!S.fw||s.who==S.fw));return bar('Riwayat',home())+`<div class="body"><div class="seg three">${[[1,'Hari ini'],[7,'7 hari'],[30,'30 hari']].map(([d,t])=>`<button data-days="${d}" class="${S.days==d?'on':''}" aria-pressed="${S.days==d}">${t}</button>`).join('')}</div>${solo()?'':`<div class="people">${S.staff.slice(0,3).map(n=>`<button class="person ${S.fw==n?'on':''}" data-fw="${n}" aria-pressed="${S.fw==n}">${av(n)}${n}</button>`).join('')}</div>`}${l.map(shiftCard).join('')||`<div class="sheet empty">${img('wait',150)}<p>Tidak ada shift untuk pilihan ini.</p></div>`}</div>${dock()}`},
 detail:()=>{const s=find(S.sel),c=calc(s);return bar(solo()?'Detail':'Shift '+s.who,'pemilik',`<button class="round" data-a="share" aria-label="Bagikan">${ic('share')}</button>`)+`<div class="body">${c.diff!=null?verdict(c.diff):''}<p class="muted" style="text-align:center">${dlabel(s.ago)} · ${s.from}–${s.to||'sekarang'}</p>${receipt(s)}${s.gaps.map(g=>alertBox('warn',`Aplikasi tidak mendengarkan ${g}. Cek aplikasi merchant.`)).join('')}${fixes(s)}
  <div class="sheet"><div class="h3">QRIS<span>${rp(c.qris)}</span></div>${s.pays.map(p=>tx('qr','QRIS',p.t,rp(p.a))).join('')}</div><div class="sheet"><div class="h3">Catatan tunai</div>${s.cash.map(x=>tx('cash',x.type=='in'?'Terima tunai':'Uang keluar',x.t,rp(x.a))).join('')||'<p class="muted">Belum ada catatan tunai.</p>'}</div>${s.to?btn('Koreksi hitungan','fixOpen','white'):''}</div><div class="foot">${btn('Bagikan laporan','share','','share')}</div>`},
-pengaturan:()=>bar('Pengaturan',home())+`<div class="body"><div class="profile">${av('Saya')}<div><b>${esc(S.biz)}</b><small>Paket ${planLine()}</small></div><button data-go="paket">Lihat paket</button></div><div class="h3">Yang jaga</div><div class="seg">${[['solo','Saya sendiri'],['team','Orang lain']].map(([k,t])=>`<button data-mode="${k}" class="${S.mode==k?'on':''}" aria-pressed="${S.mode==k}">${t}</button>`).join('')}</div><div class="h3">Aplikasi merchant</div>${appOpts()}<div class="h3">Suara</div><div class="sheet"><div class="kv"><span>Bahasa</span><b>Indonesia</b></div><div class="kv"><span>Volume</span><b>${S.mute?'0%':'80%'}</b></div></div>${btn('Tes suara','test','lime','sound')}${solo()||free()?'':`<div class="h3">Kasir</div><div class="sheet">${S.staff.map(n=>`<div class="tx">${av(n)}<div><b>${n.replace(/</g,'&lt;')}</b><small>PIN ••••</small></div></div>`).join('')}</div>${btn('Tambah kasir','staffOpen','white')}`}${invite()}<button class="linkbtn" data-a="logout">Keluar dari demo</button></div>${free()?'':dock()}`,
-paket:()=>{const y=S.bill=='tahun',on=S.plan,cta=on=='toko'?btn('Paket kamu sekarang','noop','lime','',true):on=='trial'&&!S.onb?btn('Lanjut berlangganan','buy','lime','next'):btn('Coba 14 hari gratis','trialAsk','lime','next');
- return bar('Paket harga',S.onb?'pasang':S.pkBack||home())+`<div class="body pk">${S.lock?`<div class="speech">${img('curious',84)}<span>${LOCK[S.lock]} ada di paket Toko. Suara uang masuk tetap gratis.</span></div>`:`<div class="pkhead"><h3 class="title">Suaranya gratis.<br>Tutup shift-nya ${rp(TOKO)}.</h3>${img('coin',112,'float')}</div>`}
+pengaturan:()=>bar('Pengaturan',home())+`<div class="body"><div class="profile">${av('Saya')}<div><b>${esc(S.biz)}</b><small>${planLine()}</small></div><button data-go="paket">Lihat paket</button></div><div class="h3">Yang jaga</div><div class="seg">${[['solo','Saya sendiri'],['team','Orang lain']].map(([k,t])=>`<button data-mode="${k}" class="${S.mode==k?'on':''}" aria-pressed="${S.mode==k}">${t}</button>`).join('')}</div><div class="h3">Aplikasi merchant<span class="muted">boleh lebih dari satu</span></div>${appOpts()}<div class="h3">Suara</div><div class="sheet"><div class="kv"><span>Bahasa</span><b>Indonesia</b></div><div class="kv"><span>Volume</span><b>${S.mute?'0%':'80%'}</b></div></div>${ended()?'':btn('Tes suara','test','lime','sound')}${solo()?'':`<div class="h3">Kasir</div><div class="sheet">${S.staff.map(n=>`<div class="tx">${av(n)}<div><b>${n.replace(/</g,'&lt;')}</b><small>PIN ••••</small></div></div>`).join('')}</div>${btn('Tambah kasir','staffOpen','white')}`}${invite()}<button class="linkbtn" data-a="logout">Keluar dari demo</button></div>${ended()?'':dock()}`,
+paket:()=>{const y=S.bill=='tahun',on=S.plan,cta=on=='toko'?btn('Langganan kamu aktif','noop','lime','',true):S.onb?btn('Coba 14 hari gratis','trialAsk','lime','next'):btn('Berlangganan','buy','lime','next');
+ return bar(ended()?'Masa coba habis':'Paket harga',S.onb?'pasang':ended()?'pengaturan':S.pkBack||home())+`<div class="body pk">${ended()?`<div class="speech">${img('sleepy',96)}<span>Cekin berhenti menyebut uang masuk. Berlangganan untuk menyalakannya lagi.</span></div>`:`<div class="pkhead"><h3 class="title">Satu harga,<br>semua fitur.</h3>${img('coin',112,'float')}</div>`}
  <div class="seg">${[['bulan','Bulanan'],['tahun','Tahunan']].map(([k,t])=>`<button data-bill="${k}" class="${S.bill==k?'on':''}" aria-pressed="${S.bill==k}">${t}${k=='tahun'?'<em>hemat '+rp(TOKO*12-TOKO_TH)+'</em>':''}</button>`).join('')}</div>
- <section class="plan main"><div class="ph"><span class="badge">${ic('crown',18)}Toko</span>${on!='gratis'&&!S.onb?`<span class="now">${on=='toko'?'Aktif':'Masa coba'}</span>`:''}</div>
- <div class="price"><b>${rp(y?TOKO_TH:TOKO)}</b><span>/${S.bill}<br>per outlet</span></div><p>${y?'Setara '+rp(TOKO_TH/12)+' per bulan.':'Untuk kamu yang tidak selalu ada di toko.'}</p>
- ${cta}<small class="fine">Coba 14 hari tanpa kartu.</small><ul>${feat('user','Buka dan tutup shift tiap kasir')}${feat('eye','Kasir hitung laci tanpa melihat angka seharusnya')}${feat('doc','Laporan selisih ke pemilik')}${feat('cal','Riwayat 30 hari')}${feat('check','Semua yang ada di Gratis')}</ul>
- ${y?'':`<div class="promo"><b>20 toko pertama: ${rp(PROMO)}/bulan</b><small>Selama 6 bulan, setelah itu ${rp(TOKO)}/bulan.</small></div>`}</section>
- <section class="plan"><div class="ph"><span class="badge">${ic('sound',18)}Gratis</span>${on=='gratis'?'<span class="now">Aktif</span>':''}</div><div class="price"><b>Rp0</b><span>selamanya<br>tanpa kartu</span></div>
- <ul>${feat('sound','HP menyebut jumlah uang masuk')}${feat('bell','Ulangi suara kapan saja')}${feat('warn','Peringatan kalau berhenti mendengarkan')}${feat('qr','Total hari ini')}</ul>${on=='gratis'?'':btn(S.onb?'Pakai Gratis dulu':'Pindah ke Gratis','toFree','line')}</section>
- <section class="plan soon"><div class="ph"><span class="badge">${ic('shop',18)}Cabang</span><span class="now">Segera</span></div><p><b>${rp(CABANG)}/bulan</b> tiap outlet tambahan. Semua outlet dalam satu layar, bisa diekspor.</p></section>
+ <section class="plan main"><div class="price"><b>${rp(y?TOKO_TH:TOKO)}</b><span>/${S.bill}<br>per toko</span></div><p>${y?'Setara '+rp(TOKO_TH/12)+' per bulan.':'Sekitar '+rp(TOKO/30)+' per hari.'}</p>${cta}<small class="fine">${S.onb?'Tanpa kartu. Setelah 14 hari, kamu pilih lanjut atau berhenti.':on=='trial'?'Masa coba kamu sisa '+HARI+' hari.':on=='toko'?'Bisa berhenti kapan saja.':'Pilih bulanan atau tahunan.'}</small>
+ <ul>${feat('sound','HP menyebut setiap uang QRIS masuk')}${feat('qr','Beberapa aplikasi merchant dalam satu daftar')}${feat('user','Buka dan tutup shift tiap kasir')}${feat('eye','Kasir hitung laci sebelum melihat totalnya')}${feat('doc','Satu laporan QRIS dan tunai per shift untuk pemilik')}${feat('cal','Riwayat 30 hari')}</ul></section>
+ ${on=='toko'||ended()?'':`<div class="sheet"><div class="h3">Cara kerja masa coba</div><ol class="line">${TRIAL()}</ol></div>`}
  <div class="nofee"><span>${ic('qr')}Tanpa potongan transaksi</span><span>${ic('sound')}Tanpa alat tambahan</span><span>${ic('cash')}Tanpa biaya aktivasi</span></div>
  <p class="muted" style="text-align:center">Harga masih diuji dan bisa berubah. Di prototipe ini tidak ada tagihan.</p></div>`},
 survei:()=>{const n=SV.length,i=S.sv.i;
@@ -162,16 +158,15 @@ function render(){
  if(S.modal=='confirm')m=`<h3>Kirim hitungan?</h3><div class="amount"><div>${rp(+S.digits)}</div></div><p style="font-size:14px">Angka tidak bisa diubah tanpa alasan.</p>${btn('Kirim hitungan','send')}${btn('Hitung lagi','recount','white')}`;
  if(S.modal=='fix')m=`<h3>Koreksi hitungan</h3><label>Jumlah baru (Rp)<input class="f" id="fv" inputmode="numeric" maxlength="9"></label><label>Alasan (wajib)<input class="f" id="fr" maxlength="80"></label><p class="muted">Angka lama tetap tersimpan.</p>${btn('Simpan koreksi','fixSave')}${btn('Batal','close','white')}`;
  if(S.modal=='staff')m=`<h3>Tambah kasir</h3><label>Nama<input class="f" id="sn" maxlength="14"></label><label>PIN contoh, 4 angka<input class="f" id="sp" inputmode="numeric" maxlength="4" autocomplete="off"></label><div class="faces2" role="group" aria-label="Pilih avatar">${Object.keys(LOOK).map(k=>`<button data-face="${k}" class="${S.face==k?'on':''}" aria-label="Avatar ${k.slice(1)}" aria-pressed="${S.face==k}">${av(k)}</button>`).join('')}</div>${btn('Simpan','staffSave')}${btn('Batal','close','white')}`;
- if(S.modal=='trial')m=`${img('excited',120)}<h3 style="text-align:center">Coba Toko 14 hari</h3><ol class="line"><li><i>${ic('check')}</i><span><b>Hari ini</b>Semua fitur Toko terbuka.</span></li><li><i>${ic('cal')}</i><span><b>Hari ke-14</b>Kamu pilih: lanjut Toko atau pakai Gratis.</span></li><li><i>${ic('lock')}</i><span><b>Tanpa kartu</b>Tidak ada tagihan otomatis.</span></li></ol>${btn('Mulai masa coba','trialGo','lime')}${btn('Nanti saja','close','white')}`;
- if(S.modal=='buy'){const y=S.bill=='tahun';m=`<h3>Langganan Toko</h3><div class="sheet"><div class="kv"><span>${y?'Paket tahunan':'Paket bulanan'}, 1 outlet</span><b>${rp(y?TOKO_TH:TOKO)}</b></div>${y?'':`<div class="kv"><span>Promo 20 toko pertama</span><b>-${rp(TOKO-PROMO)}</b></div>`}<div class="kv sum"><span>Bayar ${y?'per tahun':'bulan ini'}</span><span>${rp(y?TOKO_TH:PROMO)}</span></div></div><p class="muted">${y?'':`Harga promo berlaku 6 bulan, lalu ${rp(TOKO)}/bulan. `}Ini demo. Tidak ada uang yang dibayar.</p>${btn('Aktifkan (demo)','buyGo','lime')}${btn('Batal','close','white')}`}
- if(S.modal=='free')m=`${img('worried',110)}<h3 style="text-align:center">Pindah ke Gratis?</h3><p style="font-size:14px;text-align:center">Suara uang masuk tetap jalan. Shift, laporan, dan riwayat terkunci sampai kamu kembali ke Toko.</p>${btn('Tetap di Toko','close')}${btn('Pindah ke Gratis','freeGo','white')}`;
+ if(S.modal=='trial')m=`${img('excited',120)}<h3 style="text-align:center">Coba Cekin 14 hari</h3><ol class="line">${TRIAL()}</ol>${btn('Mulai masa coba','trialGo','lime')}${btn('Nanti saja','close','white')}`;
+ if(S.modal=='buy'){const y=S.bill=='tahun';m=`<h3>Berlangganan Cekin</h3><div class="sheet"><div class="kv"><span>${y?'Tahunan':'Bulanan'}, 1 toko</span><b>${rp(y?TOKO_TH:TOKO)}</b></div><div class="kv sum"><span>Bayar ${y?'per tahun':'per bulan'}</span><span>${rp(y?TOKO_TH:TOKO)}</span></div></div><p class="muted">Ini demo. Tidak ada uang yang dibayar.</p>${btn('Aktifkan (demo)','buyGo','lime')}${btn('Batal','close','white')}`}
  view.classList.toggle('enter',!same);
  view.innerHTML=banner+html+(m?`<div class="scrim"><div class="modal" role="dialog" aria-modal="true">${m}</div></div>`:'');
  phone.classList.toggle('lime',S.scr=='splash');
  const b=view.querySelector('.body');if(b&&keep)b.scrollTop=keep;shown=S.scr;
  document.querySelectorAll('#jump button').forEach(x=>x.classList.toggle('on',x.dataset.j==S.scr));
  document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m==S.mode));
- document.querySelectorAll('#plans button').forEach(x=>x.classList.toggle('on',(x.dataset.p=='gratis')==free()));
+ document.querySelectorAll('#plans button').forEach(x=>x.classList.toggle('on',x.dataset.p==S.plan));
  document.querySelectorAll('#amounts button').forEach(x=>x.classList.toggle('on',+x.dataset.amt==S.amount));
  document.querySelectorAll('#sim button').forEach(x=>{const k=x.dataset.s;x.classList.toggle('on',(k=='listen'&&!S.listen)||(k=='offline'&&S.offline)||(k=='mute'&&S.mute)||(k=='unread'&&S.unread));if(k=='sound')x.textContent=S.sound?'Suara demo: nyala':'Suara demo: mati'});
  document.getElementById('todo').innerHTML=TODO.map(([k,t])=>`<li class="${S.done[k]?'ok':''}"><i>${S.done[k]?ic('check'):''}</i>${t}<span style="position:absolute;left:-9999px">${S.done[k]?' selesai':''}</span></li>`).join('');
@@ -202,11 +197,9 @@ function celebrate(a,where){
 pop.onclick=closePop;
 
 /* navigasi */
-function gate(s){if(!free())return s;
- if(!S.active)S.active={id:S.nid++,who:'Saya',ago:0,from:now(),start:0,pays:[],cash:[],gaps:[],fix:[]};
- if(s=='mulai')return'utama';if(LOCK[s]){S.lock=s;return'paket'}return s}
+function gate(s){return ended()&&LOCK.includes(s)?'paket':s}
 function go(s,replace){
- const want=s;s=gate(s);if(s!='paket'||want=='paket')S.lock='';
+ s=gate(s);
  if(s=='paket'){if(S.scr!='paket')S.pkBack=['utama','pengaturan','pemilik'].includes(S.scr)?S.scr:home();S.done.paket=1}else if(s!='pasang')S.onb=false;
  if(s=='pin'&&solo())s='pemilik';
  if(s=='utama'||s=='mulai')S.owner=false;
@@ -216,7 +209,7 @@ function go(s,replace){
  if(s=='pemilik')S.done.pemilik=1;
  if(s!='splash')history[replace||location.hash=='#'+s?'replaceState':'pushState'](null,'','#'+s);
  render()}
-addEventListener('popstate',()=>{let k=location.hash.slice(1);if(!V[k]||k=='splash')k='sambutan';k=gate(k);if(k!='paket')S.lock='';
+addEventListener('popstate',()=>{let k=location.hash.slice(1);if(!V[k]||k=='splash')k='sambutan';k=gate(k);
  if(['utama','tunai','tutup'].includes(k)&&!S.active)k=home();
  if(OWNER.includes(k)&&!S.owner&&!solo())k=home();
  if(['hasil','detail'].includes(k)&&!find(S.sel))k=home();
@@ -225,22 +218,23 @@ function ensureShift(){if(!S.active)S.active={id:S.nid++,who:'Sari',ago:0,from:'
 function survey(){S.svBack=['survei','splash'].includes(S.scr)?S.svBack:S.scr;S.sv.i=S.sv.i>SV.length?0:S.sv.i;go('survei')}
 
 function pay(){
+ if(ended()){if(S.scr!='paket')go('paket');toast('Masa coba habis. Pembayaran ini tidak disebut.');return}
  if(!S.listen){toast('Tidak mendengarkan, pembayaran tidak terbaca.');return}
- const a=S.amount||[15000,25000,32000,48000,75000,125000][Math.random()*6|0],p={a,t:now()};
+ const a=S.amount||[15000,25000,32000,48000,75000,125000][Math.random()*6|0],src=S.apps[Math.random()*S.apps.length|0],p={a,t:now(),src};
  if(['splash','sambutan','masuk','kode','usaha','mode','pasang','mulai'].includes(S.scr)){ensureShift();go('utama')}
  S.done.pay=1;
  if(S.active){S.active.pays.unshift(p);S.fresh=Date.now();render();setTimeout(()=>{if(S.scr=='utama'&&!S.modal)render()},5200)}
  else{S.noShift.unshift(p);render()}
- celebrate(a,S.active?S.app:S.app+' · tanpa shift')}
+ celebrate(a,S.active?src:src+', tanpa shift')}
 
 const A={
  skipSplash:()=>{go('sambutan',true);return false},
  nextSlide:()=>{if(S.ob<2){S.ob++;shown=''}else{go('masuk');return false}},
- quick:()=>{if(!free())ensureShift();S.done.masuk=1;go('utama');toast('Pakai data contoh. Selamat mencoba!');return false},
+ quick:()=>{if(ended())S.plan='trial';ensureShift();S.done.masuk=1;go('utama');toast('Pakai data contoh. Selamat mencoba!');return false},
  sendOtp:()=>{go('kode');return false},
  saveBiz:()=>{S.biz=S.biz.trim()||'Warung saya';go('mode');return false},
  logout:()=>{S.ob=0;S.owner=false;go('sambutan');return false},
- step:()=>{S.step++;shown=''},toSetup:()=>{S.step=0;go('pasang');return false},done:()=>{S.tested=false;S.active=null;S.onb=true;go('paket');return false},noop:()=>{},trialAsk:()=>{S.modal='trial'},trialGo:()=>{const f=free();S.plan='trial';if(f||S.onb)S.active=null;go('mulai');toast('Masa coba Toko aktif. Sisa 14 hari.');return false},buy:()=>{S.modal='buy'},buyGo:()=>{S.plan='toko';S.modal=null;toast('Paket Toko aktif (demo).')},toFree:()=>{if(S.onb){A.freeGo();return false}S.modal='free'},freeGo:()=>{S.plan='gratis';S.modal=null;go('utama');toast('Paket Gratis aktif. Suara tetap jalan.');return false},test:()=>{S.tested=true;say(25000)},
+ step:()=>{S.step++;shown=''},toSetup:()=>{S.step=0;go('pasang');return false},done:()=>{S.tested=false;S.active=null;S.onb=true;go('paket');return false},noop:()=>{},trialAsk:()=>{S.modal='trial'},trialGo:()=>{S.plan='trial';S.active=null;go('mulai');toast('Masa coba aktif. Sisa 14 hari.');return false},buy:()=>{S.modal='buy'},buyGo:()=>{S.plan='toko';S.modal=null;go(home());toast('Langganan aktif (demo).');return false},test:()=>{S.tested=true;say(25000)},
  start:()=>{S.active={id:S.nid++,who:solo()?'Saya':S.who,ago:0,from:now(),start:+S.digits,pays:[],cash:[],gaps:S.listen?[]:[now()+'–sekarang'],fix:[]};go('utama');return false},
  repeat:()=>say(S.active.pays[0].a),
  saveCash:()=>{S.active.cash.push({type:S.ctype,a:+S.digits,t:now()});go('utama');toast('Tersimpan.');return false},
@@ -282,7 +276,7 @@ view.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if
  else if(d.a){if(A[d.a]()!==false)render()}
  else if(d.who){S.who=d.who;S.pin='';S.wrong=false;render()}
  else if(d.mode){S.mode=d.mode;render()}
- else if(d.app){S.app=d.app;render()}
+ else if(d.app){const l=S.apps.includes(d.app)?S.apps.filter(x=>x!=d.app):[...S.apps,d.app];if(l.length)S.apps=l;else toast('Pilih minimal satu aplikasi.');render()}
  else if(d.cash){S.ctype=d.cash;go('tunai')}
  else if(d.ct){S.ctype=d.ct;render()}
  else if(d.shift){S.sel=+d.shift;go('detail')}
@@ -310,7 +304,7 @@ function jump(k){if(!V[k])return;
 function drawer(open){side.classList.toggle('open',open);backdrop.classList.toggle('open',open)}
 side.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.amt!=null){S.amount=+d.amt;render();return}
- if(d.p){if((d.p=='gratis')!=free()){if(d.p=='gratis')A.freeGo();else{S.plan='trial';S.active=null;go('mulai')}}}
+ if(d.p){const was=ended();S.plan=d.p;if(ended())go('paket');else if(was)go(home());else render()}
  else if(d.m){S.mode=d.m;if(S.scr=='pin'||S.scr=='mulai')go(S.scr);else render()}
  else if(d.s=='pay')pay();
  else if(d.s=='reset'){history.replaceState(null,'',location.pathname);location.reload()}
