@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141714">
+<meta name="description" content="Cekin: uang masuk langsung bunyi, sekalian catat uang tiap shift. Prototipe dengan data contoh.">
+<meta name="robots" content="noindex">
+<title>Cekin prototipe</title>
+<link rel="icon" href="img/happy.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site">
+  <header id="intro">
+    <div class="logo">cekin</div>
+    <h1>Heard it?<br>It's in.</h1>
+    <p>Speaker QRIS di HP, sekaligus tutup shift yang jujur. Ini prototipe: semua data contoh, tidak ada uang atau akun sungguhan.</p>
+    <img src="img/team.webp" alt="Ilustrasi kasir, maskot Kin, dan pemilik usaha">
+  </header>
+
+  <div id="wrap"><div id="phone">
+    <div class="island"></div>
+    <div class="status"><span id="clock">9.41</span><span aria-hidden="true">▂▄▆ &nbsp;▰</span></div>
+    <div id="view"></div>
+    <div id="pop" role="alert"></div>
+    <div id="toast" role="status"></div>
+  </div></div>
+
+  <aside id="side" aria-label="Coba fitur">
+    <button id="sideClose">Tutup</button>
+    <h2>Coba uang masuk</h2>
+    <p class="hint">Pilih nominal, lalu tekan tombolnya. HP akan menyebut jumlahnya.</p>
+    <div class="chips" id="amounts"></div>
+    <button class="paybtn" data-s="pay"><img src="img/coin.webp" alt="">Uang masuk</button>
+    <h2>Kejadian lain</h2>
+    <div class="grid2" id="sim"></div>
+    <h2>Yang jaga</h2>
+    <div class="grid2" id="modes"><button data-m="solo">Saya sendiri</button><button data-m="team">Orang lain</button></div>
+    <h2>Daftar coba</h2>
+    <ul class="todo" id="todo"></ul>
+    <button class="paybtn" data-j="survei" style="background:#141714;color:#fff">Isi survei singkat</button>
+    <p class="hint">PIN contoh: kasir 1234, pemilik 9999.</p>
+    <details><summary>Loncat ke layar</summary><div class="grid2" id="jump"></div></details>
+  </aside>
+
+  <button id="tryBtn" aria-controls="side">Ini prototipe <span>Coba fitur</span></button>
+  <div id="backdrop"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
