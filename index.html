@@ -7,13 +7,16 @@
 <meta name="description" content="Cekin: uang masuk langsung bunyi, sekalian catat uang tiap shift. Prototipe dengan data contoh.">
 <meta name="robots" content="noindex">
 <title>Cekin prototipe</title>
-<link rel="icon" href="img/happy.webp">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:title" content="Cekin. Heard it? It's in.">
+<meta property="og:image" content="https://cekinapp.vercel.app/img/og.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="site">
   <header id="intro">
-    <div class="logo">cekin</div>
+    <svg class="wm" viewBox="0 -20 270 114" role="img" aria-label="cekin"><g fill="#141714"><path class="lt" style="--i:0" d="M30.8 35.4Q41.3 35.4 48.4 40.9Q55.4 46.4 57.6 56.4H39.4Q37.1 50 30.5 50Q25.8 50 23 53.6Q20.2 57.3 20.2 64.1Q20.2 70.9 23 74.6Q25.8 78.2 30.5 78.2Q37.1 78.2 39.4 71.8H57.6Q55.4 81.6 48.3 87.2Q41.2 92.8 30.8 92.8Q22.6 92.8 16.2 89.3Q9.9 85.8 6.4 79.3Q2.8 72.8 2.8 64.1Q2.8 55.4 6.4 48.9Q9.9 42.4 16.2 38.9Q22.6 35.4 30.8 35.4Z"/><path class="lt" style="--i:1" d="M116.4 68.2H77.7Q78.1 73.4 81 76.2Q84 78.9 88.3 78.9Q94.7 78.9 97.2 73.5H115.4Q114 79 110.3 83.4Q106.7 87.8 101.2 90.3Q95.7 92.8 88.9 92.8Q80.7 92.8 74.3 89.3Q67.9 85.8 64.3 79.3Q60.7 72.8 60.7 64.1Q60.7 55.4 64.2 48.9Q67.8 42.4 74.2 38.9Q80.6 35.4 88.9 35.4Q97 35.4 103.3 38.8Q109.6 42.2 113.2 48.5Q116.7 54.8 116.7 63.2Q116.7 65.6 116.4 68.2ZM99.2 58.7Q99.2 54.3 96.2 51.7Q93.2 49.1 88.7 49.1Q84.4 49.1 81.5 51.6Q78.5 54.1 77.8 58.7Z"/><path class="lt" style="--i:2" d="M157.2 92 140.2 68.6V92H123.1V18H140.2V58.9L157.1 36.2H178.2L155 64.2L178.4 92Z"/><path class="lt" style="--i:3" d="M200.7 36.2V92H183.6V36.2Z"/><path class="lt" style="--i:4" d="M267.3 59.4V92H250.3V61.7Q250.3 56.1 247.4 53Q244.5 49.9 239.6 49.9Q234.7 49.9 231.8 53Q228.9 56.1 228.9 61.7V92H211.8V36.2H228.9V43.6Q231.5 39.9 235.9 37.8Q240.3 35.6 245.8 35.6Q255.6 35.6 261.5 41.9Q267.3 48.3 267.3 59.4Z"/></g><g class="arcs" fill="none" stroke="#141714" stroke-width="5" stroke-linecap="round"><path d="M203.5 -4.2A24 24 0 0 1 215.7 22.0"/><path d="M210.2 -11.8A34 34 0 0 1 225.9 21.7"/></g><g class="coinpos" transform="translate(192.2 17)"><g class="dot"><circle r="13.5" fill="#FFD54A" stroke="#141714" stroke-width="4"/><path class="tick" d="M-5.6 .4-1.6 4.4 5.8-4" fill="none" stroke="#141714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
     <h1>Heard it?<br>It's in.</h1>
     <p>Speaker QRIS di HP, sekaligus tutup shift yang jujur. Ini prototipe: semua data contoh, tidak ada uang atau akun sungguhan.</p>
     <img src="img/team.webp" alt="Ilustrasi kasir, maskot Kin, dan pemilik usaha">
@@ -21,7 +24,7 @@
 
   <div id="wrap"><div id="phone">
     <div class="island"></div>
-    <div class="status"><span id="clock">9.41</span><span aria-hidden="true">▂▄▆ &nbsp;▰</span></div>
+    <div class="status"><span id="clock">9.41</span><svg aria-hidden="true" width="44" height="14" viewBox="0 0 44 14" fill="currentColor"><rect y="8" width="3.5" height="5" rx="1"/><rect x="5" y="5" width="3.5" height="8" rx="1"/><rect x="10" y="1" width="3.5" height="12" rx="1"/><rect x="20" y="2" width="20" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="22.5" y="4.5" width="12" height="6" rx="1.5"/><rect x="41.5" y="5.5" width="2" height="4" rx="1"/></svg></div>
     <div id="view"></div>
     <div id="pop" role="alert"></div>
     <div id="toast" role="status"></div>
@@ -37,6 +40,8 @@
     <div class="grid2" id="sim"></div>
     <h2>Yang jaga</h2>
     <div class="grid2" id="modes"><button data-m="solo">Saya sendiri</button><button data-m="team">Orang lain</button></div>
+    <h2>Paket</h2>
+    <div class="grid2" id="plans"><button data-p="gratis">Gratis</button><button data-p="trial">Toko Rp39.000</button></div>
     <h2>Daftar coba</h2>
     <ul class="todo" id="todo"></ul>
     <button class="paybtn" data-j="survei" style="background:#141714;color:#fff">Isi survei singkat</button>

@@ -306,3 +306,130 @@ textarea.f{width:100%;border-radius:20px;border:1.5px solid #66705F;padding:14px
 #pop>*:not(.coin){position:relative;z-index:1}
 .choice img{height:120px}
 @media (max-height:700px) and (max-width:859px){.choice img{height:92px}.stage{min-height:180px}.stage img{max-height:210px}.stage::before{width:200px}.ob h1{font-size:28px}.hero{height:180px}.hero img{height:165px}#pop img{width:180px}}
+
+/* ================= v5: logo, avatar, paket ================= */
+.wm{display:block;overflow:visible;height:44px;width:auto}
+#intro .wm{height:92px;align-self:flex-start}
+.ob .head .wm{height:42px}
+.av{width:54px;height:60px;border-radius:0;overflow:visible;margin-top:-4px}
+.av svg{width:100%;height:100%;display:block;overflow:visible}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.person{border-radius:30px;padding:14px 8px 12px;font-weight:500}
+.person .av{width:68px;height:75px;transition:transform .3s var(--spring)}
+.person.on .av{transform:translateY(-6px) scale(1.06) rotate(-3deg)}
+.faces2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.faces2 button{background:#fff;border-radius:20px;padding:10px 0 8px;display:flex;justify-content:center;border:2.5px solid transparent}
+.faces2 button.on{border-color:var(--ink);background:var(--soft)}
+
+/* layar pembuka */
+.splash{gap:0;overflow:hidden;justify-content:flex-start;padding-top:24%;cursor:pointer}
+.splash .mark{width:270px;position:relative;z-index:2}
+.splash .wm{width:100%;height:auto}
+.rings{position:absolute;left:50%;top:0;width:0;height:0}
+.rings i{position:absolute;border-radius:50%;width:520px;height:520px;left:-208px;top:-128px;border:26px solid #D6F285;transform:scale(calc(.3 + var(--i)*.34));animation:ring 2.4s calc(.95s + var(--i)*.16s) var(--ease) both}
+@keyframes ring{from{transform:scale(0);opacity:0}30%{opacity:1}}
+.splash .lt{animation:letter .5s calc(.05s + var(--i)*.07s) var(--spring) both}
+@keyframes letter{from{transform:translateY(60px);opacity:0}}
+.splash .dot{animation:coinin .95s .3s both}
+@keyframes coinin{0%{transform:translateY(-230px) rotate(-200deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}55%{transform:translateY(5px) scale(1.14,.82);animation-timing-function:ease-out}75%{transform:translateY(-22px) scale(.96,1.05);animation-timing-function:ease-in}92%{transform:translateY(2px) scale(1.06,.94)}100%{transform:none}}
+.splash .tick{stroke-dasharray:22;animation:draw .3s 1.25s ease-out both}
+@keyframes draw{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+.splash .arcs path{stroke-dasharray:60;animation:draw2 .35s 1.05s ease-out both}
+.splash .arcs path+path{animation-delay:1.18s}
+@keyframes draw2{from{stroke-dashoffset:60;opacity:0}to{stroke-dashoffset:0}}
+.slogan{display:flex;align-items:center;gap:8px;margin-top:20px;z-index:2;font-size:19px;font-weight:600}
+.slogan .s1{background:#FFFDF4;border:3px solid var(--ink);border-radius:22px 22px 22px 5px;padding:8px 16px;animation:popin .45s 1.45s var(--spring) both;transform-origin:0 100%}
+.slogan .s2{background:var(--ink);color:var(--lime);border:3px solid var(--ink);border-radius:22px 22px 5px 22px;padding:8px 16px;animation:popin .45s 1.95s var(--spring) both;transform-origin:100% 100%}
+.splash .peek{position:absolute;bottom:-70px;left:50%;width:330px;max-width:none;margin-left:-165px;animation:peek .7s .85s var(--spring) both,hop .36s 1.95s ease-in-out 2}
+@keyframes peek{from{transform:translateY(105%)}}
+@keyframes hop{50%{transform:translateY(-20px)}}
+
+/* transisi mundur */
+#view.enter[data-dir=back] .body>*,#view.enter[data-dir=back] .top{animation-name:fromleft}
+@keyframes fromleft{from{opacity:0;transform:translateX(-26px)}}
+
+/* pilih yang jaga */
+.choice{display:grid;grid-template-columns:1fr 28px;gap:12px 10px;align-items:start;border-color:#DDE6C6}
+.choice .tx2{display:flex;flex-direction:column;gap:4px}
+.choice .radio{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.choice.on .radio{background:var(--ink);color:var(--lime)}
+.choice .radio svg.i{width:16px;height:16px;stroke-width:3}
+.choice img{grid-column:1/-1;height:112px}
+
+/* contoh di layar pasang */
+.mock{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:12px 16px;font-size:14px}
+.mock div{flex:1}.mock b{font-weight:600}.mock small{display:block;font-size:12.5px;color:var(--muted)}
+.appi{width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mock.say{background:var(--ink);color:var(--lime);align-self:flex-end;border-radius:22px 22px 6px 22px}
+.switch{width:50px;height:30px;border-radius:30px;background:var(--ink);position:relative}
+.switch::after{content:'';position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--lime);animation:sw .5s .6s var(--spring) both}
+@keyframes sw{from{transform:translateX(-20px)}}
+.mock.wave{justify-content:center;gap:7px;height:84px}
+.mock.wave i{width:8px;border-radius:8px;background:var(--ink);transform:scaleY(.35)}
+.mock.wave.on i{animation:eq .7s calc(var(--i)*60ms) ease-in-out 6 alternate}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quick button{min-height:44px;border-radius:30px;border:1.5px solid #B9C69B;font-size:13px}
+.quick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:1;background:#DCE5C6;color:#66705A}
+
+/* utama */
+.eq{display:flex;gap:2.5px;align-items:center;height:14px}
+.eq u{width:3px;height:14px;border-radius:3px;background:var(--lime);animation:eq .55s ease-in-out infinite alternate}
+.eq u:nth-child(2){animation-delay:-.3s}.eq u:nth-child(3){animation-delay:-.12s}
+.h3 .cnt{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.h3 .tot{font-size:20px;font-weight:700;letter-spacing:-.4px}
+.act{transition:transform .16s var(--spring)}
+.act svg.i{width:24px;height:24px}
+.upsell{display:flex;align-items:center;gap:12px;text-align:left;background:var(--lime);border-radius:30px;padding:14px 16px 14px 10px}
+.upsell .art{width:104px;flex:none}
+.upsell b{display:block;font-size:16px;line-height:1.25}.upsell small{display:block;font-size:12.5px;line-height:1.5;margin:4px 0 6px}
+.upsell em{font-style:normal;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.verdict.over,.tile.amber,.tag.over{background:var(--amber);color:var(--amberink)}
+.strip{display:flex;align-items:center;gap:12px;background:#fff;border-radius:24px;padding:12px 18px;text-align:left;width:100%}
+.strip span{flex:1}.strip b{display:block;font-size:14px;font-weight:600}.strip small{font-size:12.5px;color:var(--muted)}
+.profile{display:flex;align-items:center;gap:12px;background:var(--lime);border-radius:28px;padding:14px 14px 14px 16px}
+.profile div{flex:1;min-width:0}.profile b{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}.profile small{font-size:13px}
+.profile button{background:var(--ink);color:#fff;border-radius:30px;min-height:44px;padding:0 16px;font-size:13px;flex:none}
+
+/* paket */
+.pkhead{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.pkhead .title{font-size:23px;flex:1}
+.pkhead .art{margin:0;flex:none}
+.pk .seg button{line-height:1.25}
+.pk .seg em{display:block;font-style:normal;font-size:11.5px;font-weight:500}
+.plan{background:#fff;border-radius:32px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.plan.main{background:var(--ink);color:#fff}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--ink);border-radius:30px;padding:7px 15px 7px 11px;font-size:14px;font-weight:600}
+.plan.main .badge{background:var(--lime)}
+.now{font-size:12.5px;font-weight:600;border:1.5px solid currentColor;border-radius:30px;padding:4px 12px}
+.price{display:flex;align-items:flex-end;gap:10px}
+.price b{font-size:42px;font-weight:700;letter-spacing:-1.5px;line-height:1.05}
+.price span{font-size:12.5px;line-height:1.35;padding-bottom:3px}
+.plan.main .price b{color:var(--lime)}
+.plan p{font-size:13.5px;line-height:1.5}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;padding:2px 0}
+.plan li{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4}
+.plan li svg.i{width:34px;height:34px;padding:7px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.plan.main li svg.i{background:#2B302A;color:var(--lime)}
+.promo{background:#FFD54A;color:var(--ink);border-radius:20px;padding:11px 16px}
+.promo b{display:block;font-size:14px;font-weight:600}.promo small{font-size:12.5px}
+.fine{text-align:center;font-size:12.5px;color:#C9CFC0}
+.btn.line{background:none;color:var(--ink);border:2px solid var(--ink)}
+.plan.soon{background:none;border:2px dashed #A9B78A}
+.nofee{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nofee span{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.35}
+.line{list-style:none;display:flex;flex-direction:column}
+.line li{display:flex;gap:14px;padding-bottom:16px;position:relative;font-size:13.5px;line-height:1.45}
+.line li:not(:last-child)::before{content:'';position:absolute;left:18px;top:38px;bottom:0;width:3px;background:var(--ink)}
+.line i{width:39px;height:39px;border-radius:50%;background:var(--lime);border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.line b{display:block;font-size:14.5px;font-weight:600}
+@media (max-height:700px) and (max-width:859px){.choice img{height:84px}.splash{padding-top:16%}.splash .mark{width:230px}.splash .peek{width:270px;margin-left:-135px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{min-height:62px}
+.person.on{background:var(--lime);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
+@media (max-width:859px){.choice{padding:12px 14px}.choice img{height:98px}}
+@media (max-width:859px){#toast{top:10px}}
